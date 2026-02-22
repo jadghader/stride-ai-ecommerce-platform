@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  db:
+    build:
+      context: ./database 
+    container_name: db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_me_in_env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-ecommerce}
+    ports:
+      - "3306:3306"
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./backend  
+    container_name: backend
+    restart: always
+    environment:
+      DB_HOST: db               
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-change_me_in_env}
+      DB_NAME: ${DB_NAME:-ecommerce}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SMTP_USER: ${SMTP_USER:-resend}
+      SMTP_API_KEY: ${SMTP_API_KEY:-}
+      X_API_KEY: ${X_API_KEY:-change_me_in_env}
+      SECRET_KEY: ${SECRET_KEY:-change_me_in_env}
+      REFRESH_SECRET_KEY: ${REFRESH_SECRET_KEY:-change_me_in_env}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend  
+    container_name: frontend
+    restart: always
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:5000/api/v1}
+      - REACT_APP_X_API_KEY=${REACT_APP_X_API_KEY:-change_me_in_env}
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
