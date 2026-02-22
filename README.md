@@ -48,70 +48,22 @@ Use these templates:
 - Backend only: `backend/.env.example`
 - Frontend only: `frontend/.env.example`
 
-Never commit real secrets into git history.
-
-## Security Notes Before Public GitHub
-If this project ever contained real keys in commits, do this before publishing:
-1. Rotate all compromised credentials (OpenAI, email provider, DB password, API keys, JWT secrets).
-2. Rewrite git history to remove leaked secrets.
-3. Push cleaned history to a new public repository.
-
-## Step 4 (Do This Alone): Free Deployment Guide
-This is the practical zero-cost/low-cost setup for portfolio visibility.
-
-### 4.1 Database (Supabase Free or Railway Free)
-1. Create a managed MySQL/Postgres instance (Supabase uses Postgres; Railway supports MySQL/Postgres).
-2. Import your schema from `database/init-scripts/create-tables.sql` (adapt syntax if provider is Postgres).
-3. Copy the production DB connection values.
-
-### 4.2 Backend (Render Free Web Service)
-1. Push this repo to GitHub.
-2. In Render: New `Web Service` -> connect your repo.
-3. Root directory: `backend`
-4. Build command:
-```bash
-pip install -r requirements.txt
-```
-5. Start command:
-```bash
-cd app && uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-6. Add env vars in Render dashboard:
-- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
-- `OPENAI_API_KEY`
-- `SMTP_USER`, `SMTP_API_KEY`
-- `X_API_KEY`
-- `SECRET_KEY`, `REFRESH_SECRET_KEY`
-- `FRONTEND_HOST` (your frontend URL)
-
-### 4.3 Frontend (Vercel Hobby)
-1. Import repo in Vercel.
-2. Set root directory to `frontend`.
-3. Add env vars:
-- `REACT_APP_API_URL=https://<your-render-backend>/api/v1`
-- `REACT_APP_X_API_KEY=<same as backend X_API_KEY>`
-4. Deploy.
-
-### 4.4 Connect Everything
-1. Update backend CORS / allowed frontend host.
-2. In backend env, set `FRONTEND_HOST` to the Vercel URL.
-3. In frontend env, set API URL to Render backend URL.
-4. Test these flows:
-- Register/login
-- Product listing and details
-- Cart/wishlist
-- Order creation
-- Chat assistant endpoint
-5. Add your deployed links to this README:
-- Live Frontend URL
-- Backend API Docs URL
-
 ## Screenshots
 
-![Home Page](docs/screenshots/home-page.png)
-![Product Details](docs/screenshots/product-details.png)
-![Cart](docs/screenshots/cart.png)
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-![Chat Assistant](docs/screenshots/chat-assistant.png)
+### Customer Experience
+![Home Hero](docs/screenshots/home-hero-light.jpg)
+![Category Browsing](docs/screenshots/categories-page.jpg)
+![Product Details](docs/screenshots/product-details-page.png)
+![Cart With Items](docs/screenshots/cart-with-items.png)
+![Order Details](docs/screenshots/order-details-page.png)
 
+### Admin Experience
+![Admin Dashboard](docs/screenshots/admin-dashboard-overview.png)
+![Admin Products](docs/screenshots/admin-products-page.png)
+![Admin Orders](docs/screenshots/admin-orders-page.png)
 
+### AI Assistant
+![Chatbot Widget](docs/screenshots/chatbot-widget-open.jpg)
+
+## Architecture Diagram
+![System Architecture](docs/architecture/system-architecture.png)
