@@ -106,8 +106,12 @@ cd app && uvicorn main:app --host 0.0.0.0 --port $PORT
 - Live Frontend URL
 - Backend API Docs URL
 
-## Portfolio Tips
-- Add 4-6 screenshots in `docs/screenshots/`.
-- Add one architecture diagram image.
-- Add a short section: "Challenges and Tradeoffs".
-- Pin this repository on your GitHub profile.
+## Screenshots
+
+![Home Page](docs/screenshots/home-page.png)
+![Product Details](docs/screenshots/product-details.png)
+![Cart](docs/screenshots/cart.png)
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+![Chat Assistant](docs/screenshots/chat-assistant.png)
+
+
